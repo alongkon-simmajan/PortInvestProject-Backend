@@ -1,0 +1,27 @@
+{
+  "name": "portinvest-backend",
+  "version": "1.0.0",
+  "description": "Stock Portfolio Management Backend",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:studio": "prisma studio"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@elysiajs/cors": "^1.1.1",
+    "@prisma/client": "^5.19.1",
+    "elysia": "^1.1.20"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "prisma": "^5.19.1",
+    "tsx": "^4.7.0",
+    "typescript": "^5.5.4"
+  }
+}

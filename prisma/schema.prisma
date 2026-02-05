@@ -1,0 +1,59 @@
+g// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Portfolio {
+  id          String    @id @default(uuid())
+  name        String
+  description String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  holdings    Holding[]
+  transactions Transaction[]
+
+  @@map("portfolios")
+}
+
+model Holding {
+  id          String    @id @default(uuid())
+  symbol      String
+  quantity    Decimal   @db.Decimal(20, 8) // Supports fractional shares
+  averageCost Decimal   @db.Decimal(20, 8)
+  portfolioId String
+  portfolio   Portfolio @relation(fields: [portfolioId], references: [id], onDelete: Cascade)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@unique([portfolioId, symbol])
+  @@map("holdings")
+}
+
+model Transaction {
+  id          String    @id @default(uuid())
+  date        DateTime  @default(now())
+  type        String    // "BUY" or "SELL"
+  symbol      String
+  quantity    Decimal   @db.Decimal(20, 8)
+  price       Decimal   @db.Decimal(20, 8)
+  portfolioId String
+  portfolio   Portfolio @relation(fields: [portfolioId], references: [id], onDelete: Cascade)
+  createdAt   DateTime  @default(now())
+
+  @@map("transactions")
+}
+
+model Watchlist {
+  id        String   @id @default(uuid())
+  symbol    String   @unique
+  addedAt   DateTime @default(now())
+
+  @@map("watchlist")
+}
